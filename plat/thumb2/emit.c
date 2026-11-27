@@ -249,22 +249,18 @@ mas_err_t *thumb2_emit(
 		break;
 
 	case OP_LDM: {
-		uint32_t reg_ls = 0;
+		uint32_t reg_ls = args[1].reg_ls.reg_ls;
 		switch (alt_idx) {
 		case 0:
-			reg_ls = args[1].reg_ls.reg_ls;
 			reg_ls &= ~(1 << args[0].reg);
-			// fallthrough
+			break;
 		case 1:
-			if (reg_ls == 0) {
-				reg_ls = args[2].reg_ls.reg_ls;
-				reg_ls |= 1 << args[0].reg;
-			}
-			emit2(reg_ls, 8);
-			emit2(args[0].reg, 3);
-			emit3(b(11001));
+			reg_ls |= 1 << args[0].reg;
 			break;
 		}
+		emit2(reg_ls, 8);
+		emit2(args[0].reg, 3);
+		emit3(b(11001));
 		break;
 	}
 
@@ -278,8 +274,8 @@ mas_err_t *thumb2_emit(
 			break;
 		case 1:
 			emit2(args[0].reg, 3);
-			emit2(args[2].reg, 3);
-			emit2(args[3].imm >> 2, 5);
+			emit2(args[1].reg, 3);
+			emit2(args[2].imm >> 2, 5);
 			emit3(b(01101));
 			break;
 		case 2:
@@ -288,7 +284,7 @@ mas_err_t *thumb2_emit(
 			emit3(b(10011));
 			break;
 		case 3:
-			emit2(args[3].imm >> 2, 8);
+			emit2(args[2].imm >> 2, 8);
 			emit2(args[0].reg, 3);
 			emit3(b(10011));
 			break;
@@ -298,7 +294,7 @@ mas_err_t *thumb2_emit(
 			emit3(b(01001));
 			break;
 		case 5:
-			emit2(args[3].imm >> 2, 8);
+			emit2(args[2].imm >> 2, 8);
 			emit2(args[0].reg, 3);
 			emit3(b(01001));
 			break;
@@ -321,14 +317,14 @@ mas_err_t *thumb2_emit(
 			break;
 		case 1:
 			emit2(args[0].reg, 3);
-			emit2(args[2].reg, 3);
-			emit2(args[3].imm, 5);
+			emit2(args[1].reg, 3);
+			emit2(args[2].imm, 5);
 			emit3(b(01111));
 			break;
 		case 2:
 			emit2(args[0].reg, 3);
+			emit2(args[1].reg, 3);
 			emit2(args[2].reg, 3);
-			emit2(args[3].reg, 3);
 			emit3(b(0101110));
 			break;
 		}
@@ -344,14 +340,14 @@ mas_err_t *thumb2_emit(
 			break;
 		case 1:
 			emit2(args[0].reg, 3);
-			emit2(args[2].reg, 3);
-			emit2(args[3].imm, 5);
+			emit2(args[1].reg, 3);
+			emit2(args[2].imm, 5);
 			emit3(b(10001));
 			break;
 		case 2:
 			emit2(args[0].reg, 3);
+			emit2(args[1].reg, 3);
 			emit2(args[2].reg, 3);
-			emit2(args[3].reg, 3);
 			emit3(b(0101101));
 			break;
 		}
@@ -361,8 +357,8 @@ mas_err_t *thumb2_emit(
 		switch (alt_idx) {
 		case 0:
 			emit2(args[0].reg, 3);
+			emit2(args[1].reg, 3);
 			emit2(args[2].reg, 3);
-			emit2(args[3].reg, 3);
 			emit3(b(0101011));
 			break;
 		}
@@ -372,8 +368,8 @@ mas_err_t *thumb2_emit(
 		switch (alt_idx) {
 		case 0:
 			emit2(args[0].reg, 3);
+			emit2(args[1].reg, 3);
 			emit2(args[2].reg, 3);
-			emit2(args[3].reg, 3);
 			emit3(b(0101111));
 			break;
 		}
@@ -538,7 +534,7 @@ mas_err_t *thumb2_emit(
 	case OP_STM:
 		switch (alt_idx) {
 		case 0:
-			emit2(args[2].reg_ls.reg_ls, 8);
+			emit2(args[1].reg_ls.reg_ls, 8);
 			emit2(args[0].reg, 3);
 			emit3(b(11000));
 			break;
@@ -555,8 +551,8 @@ mas_err_t *thumb2_emit(
 			break;
 		case 1:
 			emit2(args[0].reg, 3);
-			emit2(args[2].reg, 3);
-			emit2(args[3].imm >> 2, 5);
+			emit2(args[1].reg, 3);
+			emit2(args[2].imm >> 2, 5);
 			emit3(b(01100));
 			break;
 		case 2:
@@ -565,14 +561,14 @@ mas_err_t *thumb2_emit(
 			emit3(b(10010));
 			break;
 		case 3:
-			emit2(args[3].imm >> 2, 8);
+			emit2(args[2].imm >> 2, 8);
 			emit2(args[0].reg, 3);
 			emit3(b(10010));
 			break;
 		case 4:
 			emit2(args[0].reg, 3);
+			emit2(args[1].reg, 3);
 			emit2(args[2].reg, 3);
-			emit2(args[3].reg, 3);
 			emit3(b(0101000));
 			break;
 		}
@@ -588,14 +584,14 @@ mas_err_t *thumb2_emit(
 			break;
 		case 1:
 			emit2(args[0].reg, 3);
-			emit2(args[2].reg, 3);
-			emit2(args[3].imm, 5);
+			emit2(args[1].reg, 3);
+			emit2(args[2].imm, 5);
 			emit3(b(01110));
 			break;
 		case 2:
 			emit2(args[0].reg, 3);
+			emit2(args[1].reg, 3);
 			emit2(args[2].reg, 3);
-			emit2(args[3].reg, 3);
 			emit3(b(0101010));
 			break;
 		}
@@ -611,14 +607,14 @@ mas_err_t *thumb2_emit(
 			break;
 		case 1:
 			emit2(args[0].reg, 3);
-			emit2(args[2].reg, 3);
-			emit2(args[3].imm >> 1, 5);
+			emit2(args[1].reg, 3);
+			emit2(args[2].imm >> 1, 5);
 			emit3(b(10000));
 			break;
 		case 2:
 			emit2(args[0].reg, 3);
+			emit2(args[1].reg, 3);
 			emit2(args[2].reg, 3);
-			emit2(args[3].reg, 3);
 			emit3(b(0101001));
 			break;
 		}

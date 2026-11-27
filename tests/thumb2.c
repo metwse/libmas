@@ -72,10 +72,10 @@ int main(void)
 
 	mas_handle_yxfeed(h, "ldrh r6, [r1, #13]");
 	mas_handle_yxfeed(h, "ldrh r6, r3");
-	mas_handle_yxfeed(h, "ldrh r6, [r0, r3]");
+	mas_handle_yxfeed(h, "ldrh r6, [r1, r3]");
 
-	mas_handle_yxfeed(h, "ldrsh r6, [r0, r3]");
-	mas_handle_yxfeed(h, "ldrsb r6, [r0, r3]");
+	mas_handle_yxfeed(h, "ldrsh r6, [r2, r3]");
+	mas_handle_yxfeed(h, "ldrsb r6, [r4, r3]");
 
 	mas_handle_yxfeed(h, "lsls r5, r1, #31");
 	mas_handle_yxfeed(h, "lsls r5, r1");
@@ -116,15 +116,15 @@ int main(void)
 	mas_handle_yxfeed(h, "str r2, [r3, r4]");
 
 	mas_handle_yxfeed(h, "strb r3, r4");
-	mas_handle_yxfeed(h, "strb r3, [r4, #7]");
-	mas_handle_yxfeed(h, "strb r3, [r4, r3]");
+	mas_handle_yxfeed(h, "strb r4, [r4, #7]");
+	mas_handle_yxfeed(h, "strb r5, [r4, r3]");
 
-	mas_handle_yxfeed(h, "strh r3, r4");
-	mas_handle_yxfeed(h, "strh r3, [r4, #14]");
-	mas_handle_yxfeed(h, "strh r3, [r4, r3]");
+	mas_handle_yxfeed(h, "strh r6, r4");
+	mas_handle_yxfeed(h, "strh r7, [r4, #14]");
+	mas_handle_yxfeed(h, "strh r6, [r4, r3]");
 
-	mas_handle_yxfeed(h, "subs r3, r4, #7");
-	mas_handle_yxfeed(h, "subs r3, #255");
+	mas_handle_yxfeed(h, "subs r5, r4, #7");
+	mas_handle_yxfeed(h, "subs r4, #255");
 	mas_handle_yxfeed(h, "subs r3, r4, r7");
 	mas_handle_yxfeed(h, "sub sp, sp, #128");
 
