@@ -96,7 +96,7 @@ r(OP_LDRB,	rp(PARAM_LOW_REG), rp(PARAM_LOW_REG)
 	alt	rp(PARAM_LOW_REG), rp(PARAM_BRACE), rp(PARAM_LOW_REG), rp(PARAM_LOW_REG)),
 		/* immediate */
 r(OP_LDRH,	rp(PARAM_LOW_REG), rp(PARAM_LOW_REG)
-	alt	rp(PARAM_LOW_REG), rp(PARAM_BRACE), rp(PARAM_LOW_REG), rp(PARAM_IMM5)
+	alt	rp(PARAM_LOW_REG), rp(PARAM_BRACE), rp(PARAM_LOW_REG), rp(PARAM_IMM5_0)
 		/* register */
 	alt	rp(PARAM_LOW_REG), rp(PARAM_BRACE), rp(PARAM_LOW_REG), rp(PARAM_LOW_REG)),
 
@@ -160,7 +160,7 @@ r(OP_STRB,	rp(PARAM_LOW_REG), rp(PARAM_LOW_REG)
 	alt	rp(PARAM_LOW_REG), rp(PARAM_BRACE), rp(PARAM_LOW_REG), rp(PARAM_LOW_REG)),
 		/* immediate */
 r(OP_STRH,	rp(PARAM_LOW_REG), rp(PARAM_LOW_REG)
-	alt	rp(PARAM_LOW_REG), rp(PARAM_BRACE), rp(PARAM_LOW_REG), rp(PARAM_IMM5)
+	alt	rp(PARAM_LOW_REG), rp(PARAM_BRACE), rp(PARAM_LOW_REG), rp(PARAM_IMM5_0)
 		/* register */
 	alt	rp(PARAM_LOW_REG), rp(PARAM_BRACE), rp(PARAM_LOW_REG), rp(PARAM_LOW_REG)),
 

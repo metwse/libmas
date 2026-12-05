@@ -70,7 +70,7 @@ int main(void)
 	mas_handle_yxfeed(h, "ldrb r7, r2");
 	mas_handle_yxfeed(h, "ldrb r7, [r1, r2]");
 
-	mas_handle_yxfeed(h, "ldrh r6, [r1, #13]");
+	mas_handle_yxfeed(h, "ldrh r6, [r1, #14]");
 	mas_handle_yxfeed(h, "ldrh r6, r3");
 	mas_handle_yxfeed(h, "ldrh r6, [r1, r3]");
 

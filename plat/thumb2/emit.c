@@ -341,7 +341,7 @@ mas_err_t *thumb2_emit(
 		case 1:
 			emit2(args[0].reg, 3);
 			emit2(args[1].reg, 3);
-			emit2(args[2].imm, 5);
+			emit2(args[2].imm >> 1, 5);
 			emit3(b(10001));
 			break;
 		case 2:
